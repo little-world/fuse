@@ -24,8 +24,20 @@ lint = "mojo lint src/"
 # Build and run tests, then format
 check = { cmd = "mojo test tests/ && mojo format src/ tests/", depends-on = [] }
 
-# Run the minimal Fuse demo (currently the only working example)
+# Run the monolithic fused RDD demo
 run-hello = "mojo run examples/hello_fuse.mojo"
+
+# Run the trait-based RDD demo
+run-rdd = "mojo run examples/hello_rdd.mojo"
+
+# Run the KernelForge proof-of-concept
+run-kf = "mojo run examples/kernel_forge_poc.mojo"
+
+# Run the GPU-accelerated fused kernel
+run-gpu = "mojo run examples/hello_gpu.mojo"
+
+# Run the ETL pipeline
+run-etl = "mojo run examples/etl_pipeline.mojo"
 
 # Start a REPL with Fuse loaded
 repl = "mojo repl -I src/"

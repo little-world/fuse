@@ -1,0 +1,34 @@
+[workspace]
+authors = ["littleworld <peter.van.rijn@little-world.nl>"]
+channels = ["conda-forge", "https://conda.modular.com/max"]
+name = "fuse"
+platforms = ["osx-arm64"]
+version = "0.2.0"
+
+[tasks]
+# Build the Fuse library
+build = "mojo package src/fuse -o build/fuse.mojopkg"
+
+# Run all tests
+test = "mojo test tests/"
+
+# Run a single example (override with: pixi run example -- example_name)
+example = "mojo run examples/"
+
+# Format source code
+fmt = "mojo format src/ tests/ examples/"
+
+# Lint
+lint = "mojo lint src/"
+
+# Build and run tests, then format
+check = { cmd = "mojo test tests/ && mojo format src/ tests/", depends-on = [] }
+
+# Run the minimal Fuse demo (currently the only working example)
+run-hello = "mojo run examples/hello_fuse.mojo"
+
+# Start a REPL with Fuse loaded
+repl = "mojo repl -I src/"
+
+[dependencies]
+max = ">=26.3"
